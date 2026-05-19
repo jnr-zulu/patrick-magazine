@@ -1,0 +1,496 @@
+@import "tailwindcss";
+
+/* ==========================
+   BASE
+========================== */
+
+html,
+body,
+#root{
+margin:0;
+padding:0;
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+body{
+font-family:Inter,sans-serif;
+color:white;
+
+background:
+linear-gradient(
+-45deg,
+#0f172a,
+#22c55e,
+#2563eb,
+#ef4444,
+#ec4899
+);
+
+background-size:400% 400%;
+animation:gradientFlow 18s ease infinite;
+
+position:relative;
+}
+
+
+/* ==========================
+BACKGROUND GLOWS
+========================== */
+
+body::before,
+body::after{
+
+content:"";
+
+position:fixed;
+
+width:500px;
+height:500px;
+
+border-radius:50%;
+
+filter:blur(120px);
+
+opacity:.18;
+
+pointer-events:none;
+
+z-index:-1;
+
+}
+
+body::before{
+
+background:#22c55e;
+
+top:-150px;
+left:-100px;
+
+animation:blob1 12s infinite alternate;
+
+}
+
+body::after{
+
+background:#ec4899;
+
+bottom:-150px;
+right:-100px;
+
+animation:blob2 16s infinite alternate;
+
+}
+
+
+/* ==========================
+BOOK CONTAINER
+========================== */
+
+.bookContainer{
+
+width:100vw;
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+overflow:hidden;
+
+}
+
+
+/* ==========================
+IMPORTANT FOR PAGE FLIP
+========================== */
+
+.stf__parent{
+
+box-shadow:
+0 30px 70px rgba(0,0,0,.45);
+
+border-radius:24px;
+
+/* DO NOT ADD OVERFLOW HIDDEN */
+
+background:transparent;
+
+}
+
+
+/* DO NOT MODIFY CHILD PAGE TRANSFORMS */
+
+.stf__block{
+
+background:transparent !important;
+
+}
+
+
+/* ==========================
+PAGE
+========================== */
+
+.page{
+
+width:100%;
+height:100%;
+
+position:relative;
+
+background:#111827;
+
+border-radius:24px;
+
+overflow:hidden;
+
+}
+
+
+/* ==========================
+IMAGE BACKGROUND
+========================== */
+
+.bgLayer{
+
+position:absolute;
+
+inset:0;
+
+background-size:cover;
+background-position:center;
+
+/* avoid transform scale */
+filter:brightness(.7);
+
+}
+
+
+.heroOverlay{
+
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(
+to bottom,
+rgba(0,0,0,.1),
+rgba(0,0,0,.7)
+);
+
+}
+
+
+/* ==========================
+CONTENT
+========================== */
+
+.content{
+
+position:relative;
+
+z-index:5;
+
+height:100%;
+
+padding:40px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+}
+
+.center{
+
+align-items:center;
+text-align:center;
+
+}
+
+
+/* ==========================
+TITLE
+========================== */
+
+.title{
+
+font-size:3.2rem;
+
+font-weight:800;
+
+margin-bottom:25px;
+
+background:
+linear-gradient(
+90deg,
+#22c55e,
+#3b82f6,
+#ef4444,
+#ec4899
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+
+/* ==========================
+GLASS
+========================== */
+
+.glass{
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:
+blur(15px);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+border-radius:25px;
+
+padding:25px;
+
+box-shadow:
+0 8px 30px rgba(0,0,0,.3);
+
+transition:.4s;
+
+}
+
+.glass:hover{
+
+transform:translateY(-5px);
+
+box-shadow:
+0 10px 40px rgba(236,72,153,.2);
+
+}
+
+
+/* ==========================
+PAGE NUMBER
+========================== */
+
+.pageNo{
+
+position:absolute;
+
+bottom:20px;
+right:20px;
+
+padding:8px 14px;
+
+border-radius:999px;
+
+background:
+rgba(255,255,255,.1);
+
+font-size:13px;
+
+}
+
+
+/* ==========================
+PARTICLES
+========================== */
+
+.particles{
+
+position:absolute;
+
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+}
+
+.particle{
+
+position:absolute;
+
+width:6px;
+height:6px;
+
+background:white;
+
+opacity:.25;
+
+border-radius:50%;
+
+animation:
+floatUp 15s linear infinite;
+
+bottom:-50px;
+
+}
+
+
+/* ==========================
+ANIMATIONS
+========================== */
+
+@keyframes floatUp{
+
+from{
+transform:translateY(0);
+opacity:0;
+}
+
+20%{
+opacity:.6;
+}
+
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+@keyframes gradientFlow{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+@keyframes blob1{
+
+from{
+transform:translate(0,0);
+}
+
+to{
+transform:translate(120px,100px);
+}
+
+}
+
+@keyframes blob2{
+
+from{
+transform:translate(0,0);
+}
+
+to{
+transform:translate(-100px,-100px);
+}
+
+}
+
+
+/* ==========================
+MOBILE
+========================== */
+
+@media(max-width:768px){
+
+.content{
+padding:20px;
+}
+
+.title{
+font-size:2rem;
+}
+
+.glass{
+padding:16px;
+}
+
+.page{
+
+border-radius:0;
+
+}
+
+}
+
+/* NAV BUTTONS */
+
+.navBtn{
+
+position:absolute;
+
+top:50%;
+
+transform:translateY(-50%);
+
+z-index:999;
+
+width:65px;
+height:65px;
+
+border:none;
+
+border-radius:50%;
+
+background:
+rgba(255,255,255,.1);
+
+backdrop-filter:
+blur(20px);
+
+color:white;
+
+cursor:pointer;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+transition:.4s;
+
+box-shadow:
+0 8px 25px rgba(0,0,0,.3);
+
+}
+
+.navBtn:hover{
+
+transform:
+translateY(-50%)
+scale(1.1);
+
+background:
+linear-gradient(
+135deg,
+#22c55e,
+#3b82f6,
+#ef4444,
+#ec4899
+);
+
+}
+
+@media(max-width:768px){
+
+.navBtn{
+
+display:none;
+
+}
+
+}
